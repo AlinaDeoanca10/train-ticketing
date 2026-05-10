@@ -1,0 +1,98 @@
+POST http://localhost:8080/api/bookings
+Content-Type: application/json
+
+{
+  "trainId": 1,
+  "customerEmail": "client@example.com",
+  "numberOfTickets": 2
+}
+
+###
+
+POST http://localhost:8080/api/bookings
+Content-Type: application/json
+
+{
+  "trainId": 1,
+  "customerEmail": "client2@example.com",
+  "numberOfTickets": 200
+}
+
+###
+
+GET http://localhost:8080/api/routes/search?from=Cluj&to=Brasov
+
+###
+
+GET http://localhost:8080/api/routes/search?from=Cluj&to=Bucuresti
+
+###
+
+GET http://localhost:8080/api/admin/trains/1/bookings
+
+###
+
+POST http://localhost:8080/api/admin/trains/1/delay
+Content-Type: application/json
+
+{
+  "delayMinutes": 30
+}
+
+###
+
+GET http://localhost:8080/api/admin/stations
+
+###
+
+POST http://localhost:8080/api/admin/stations
+Content-Type: application/json
+
+{
+  "name": "Iasi"
+}
+
+###
+
+PUT http://localhost:8080/api/admin/stations/6
+Content-Type: application/json
+
+{
+  "name": "Iasi Nord"
+}
+
+###
+
+DELETE http://localhost:8080/api/admin/stations/6
+
+###
+
+GET http://localhost:8080/api/admin/trains
+###
+
+POST http://localhost:8080/api/admin/trains
+Content-Type: application/json
+
+{
+  "trainNumber": "IR-999",
+  "capacity": 90,
+  "routeId": 1,
+  "departureTime": "09:00:00",
+  "arrivalTime": "14:00:00"
+}
+
+###
+
+PUT http://localhost:8080/api/admin/trains/4
+Content-Type: application/json
+
+{
+  "trainNumber": "IR-999-UPDATED",
+  "capacity": 95,
+  "routeId": 1,
+  "departureTime": "09:30:00",
+  "arrivalTime": "14:30:00"
+}
+###
+
+DELETE http://localhost:8080/api/admin/trains/4
